@@ -1,144 +1,139 @@
 <p align="center">
-  <img src="docs/icon.png" width="128" alt="Иконка SimpleSmotrelka">
+  <img src="docs/icon.png" width="128" alt="SimpleSmotrelka icon">
 </p>
 
 <h1 align="center">SimpleSmotrelka</h1>
 
 <p align="center">
-  <b>Быстрый нативный просмотрщик картинок для macOS.</b><br>
-  Двойной щелчок в Finder — и картинка сразу на весь экран. Esc — и вы снова там, где были.
+  <b>A fast native image viewer for macOS.</b><br>
+  Double-click an image in Finder and it opens full screen. Press Esc and you're back where you were.
 </p>
 
 <p align="center">
-  <a href="#требования"><img src="https://img.shields.io/badge/macOS-14%2B-black?logo=apple" alt="macOS 14+"></a>
-  <a href="#требования"><img src="https://img.shields.io/badge/Apple%20Silicon-arm64-blue" alt="Apple Silicon"></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/macOS-14%2B-black?logo=apple" alt="macOS 14+"></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/Apple%20Silicon-arm64-blue" alt="Apple Silicon"></a>
   <a href="Sources"><img src="https://img.shields.io/badge/Swift-5-orange?logo=swift" alt="Swift 5"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT"></a>
 </p>
 
 <p align="center">
-  <img src="docs/browser.png" width="900" alt="Окно SimpleSmotrelka: дерево папок слева, миниатюры справа">
+  <img src="docs/browser.png" width="900" alt="SimpleSmotrelka window: folder tree on the left, thumbnails on the right">
 </p>
 
-Swift + AppKit, без зависимостей, без Xcode: собирается одним скриптом из Command Line Tools.
+*Smotrelka* is Russian slang for "viewer". Swift + AppKit, no dependencies, no Xcode:
+it builds with a single script using the Command Line Tools.
 
-[English summary below](#english)
+[Русская версия](README.ru.md)
 
-## Два режима
+## Two modes
 
-- **Открыть файл** (двойной щелчок в Finder, «Открыть с помощью»): картинка сразу на весь экран, без окон и панелей.
-  Стрелками листаются соседние файлы из той же папки. Esc закрывает программу и возвращает фокус туда,
-  откуда её вызвали.
-- **Запуск без файла** (Dock, Spotlight, Launchpad): окно с деревом папок слева и миниатюрами справа.
-  Открывается последняя папка. Щелчок, Enter или пробел на миниатюре открывают просмотр,
-  Esc возвращает к миниатюрам, ещё один Esc закрывает программу.
+- **Open a file** (double-click in Finder, or Open With): the image fills the screen right away, with no windows
+  or toolbars. The arrow keys flip through the other images in the same folder. Esc quits and returns focus to
+  the app you came from.
+- **Launch without a file** (Dock, Spotlight, Launchpad): a window with a folder tree on the left and thumbnails
+  on the right. It opens the last folder you viewed. Click a thumbnail, or press Enter or Space, to view it;
+  Esc goes back to the thumbnails, and Esc again quits.
 
-## Клавиши
+> The app's interface is in Russian.
 
-### Просмотр
+## Keyboard
 
-| Клавиша | Действие |
+### Viewer
+
+| Key | Action |
 |---|---|
-| ← / → | предыдущий / следующий файл в папке (на краях остановка) |
-| ↑ / ↓ | масштаб ×1.25; залипает на «по экрану» и 100 % |
-| 0 | по размеру экрана |
-| 1 | 100 % (пиксель в пиксель) |
-| колесо мыши / щипок | масштаб; перетаскивание мышью и трекпадом сдвигает картинку |
-| ⌫ | в Корзину |
-| T | открыть эту папку в дереве |
-| Esc | закрыть |
+| ← / → | previous / next file in the folder (stops at the ends) |
+| ↑ / ↓ | zoom ×1.25; snaps at "fit to screen" and 100 % |
+| 0 | fit to screen |
+| 1 | 100 % (pixel for pixel) |
+| scroll wheel / pinch | zoom; drag with the mouse or trackpad to pan |
+| ⌫ | move to Trash |
+| T | show this folder in the tree |
+| Esc | close |
 
-### Дерево и миниатюры
+### Folder tree and thumbnails
 
-| Клавиша | Действие |
+| Key | Action |
 |---|---|
-| Enter / пробел / щелчок | открыть картинку |
-| ⌫ | выделенную миниатюру в Корзину (когда фокус на миниатюрах) |
-| ⌘= / ⌘- или ползунок | размер миниатюр |
-| Esc | закрыть |
+| Enter / Space / click | open the image |
+| ⌫ | move the selected thumbnail to Trash (when the thumbnails have focus) |
+| ⌘= / ⌘- or the slider | thumbnail size |
+| Esc | close |
 
-## Форматы
+## Formats
 
-JPEG, PNG, GIF (с анимацией), HEIC/HEIF, AVIF, JPEG XL, WebP, TIFF, BMP, ICO, ICNS, PSD/PSB (сведённое изображение),
-SVG, JPEG 2000, TGA, EXR, HDR и RAW большинства камер (DNG, CR2, CR3, NEF, ARW, RAF, ORF, RW2 и др.).
-Растровые форматы декодирует сама macOS (ImageIO).
+JPEG, PNG, GIF (animated), HEIC/HEIF, AVIF, JPEG XL, WebP, TIFF, BMP, ICO, ICNS, PSD/PSB (flattened image),
+SVG, JPEG 2000, TGA, EXR, HDR and RAW from most cameras (DNG, CR2, CR3, NEF, ARW, RAF, ORF, RW2 and more).
+Raster formats are decoded by macOS itself (ImageIO).
 
-Чтобы листание было мгновенным, соседние файлы загружаются заранее, а большие картинки сначала показываются
-уменьшенной копией, которую сразу подменяет полная.
+To make flipping instant, neighbouring files are loaded in advance, and large images first appear as a downscaled
+preview that is replaced by the full image right away.
 
-## Установка
+## Installation
 
-### Готовая сборка
+### Prebuilt app
 
-1. Скачайте `SimpleSmotrelka.zip` со страницы [Releases](../../releases/latest) и распакуйте.
-2. Перенесите `SimpleSmotrelka.app` в «Программы».
-3. Сборка подписана без сертификата Apple, поэтому macOS её заблокирует. Снимите карантин в Терминале:
+1. Download `SimpleSmotrelka.zip` from [Releases](../../releases/latest) and unzip it.
+2. Move `SimpleSmotrelka.app` to Applications.
+3. The build isn't signed with an Apple Developer certificate, so macOS will block it. Remove the quarantine flag
+   in Terminal:
    ```bash
    xattr -dr com.apple.quarantine /Applications/SimpleSmotrelka.app
    ```
-4. Чтобы картинки открывались в SimpleSmotrelka по двойному щелчку:
+4. To open images in SimpleSmotrelka on double-click:
    ```bash
    /Applications/SimpleSmotrelka.app/Contents/MacOS/SimpleSmotrelka --register
    ```
-   Вернуть прежние программы (Просмотр и т. п.):
+   To restore the previous apps (Preview and so on):
    ```bash
    /Applications/SimpleSmotrelka.app/Contents/MacOS/SimpleSmotrelka --unregister
    ```
 
-### Из исходников
+### Build from source
 
-Нужны только Command Line Tools (`xcode-select --install`).
+Only the Command Line Tools are needed (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/zavgorodniyvv/SimpleSmotrelka.git
 cd SimpleSmotrelka
-./build.sh             # собрать в build/SimpleSmotrelka.app
-./build.sh --install   # поставить в /Applications и сделать просмотрщиком по умолчанию
+./build.sh             # build into build/SimpleSmotrelka.app
+./build.sh --install   # copy to /Applications and make it the default image viewer
 ```
 
-## Требования
+## Requirements
 
-- macOS 14 Sonoma или новее
-- Mac на Apple Silicon (для Intel поменяйте `-target` в `build.sh` на `x86_64-apple-macos14.0`)
+- macOS 14 Sonoma or later
+- Apple Silicon Mac (for Intel change `-target` in `build.sh` to `x86_64-apple-macos14.0`)
 
-## Подробности
+## Details
 
-**Программа по умолчанию.** `--register` пишет записи «тип файла → программа» в настройки LaunchServices
-(`com.apple.launchservices.secure`) и перезапускает `lsd`. Обычный системный вызов на новых macOS просит
-подтверждение в отдельном окне для каждого типа файла. `--register public.jpeg public.png` назначит только
-перечисленные типы. `--unregister` удаляет только свои записи.
+**Default app.** `--register` writes "file type → app" entries into the LaunchServices settings
+(`com.apple.launchservices.secure`) and restarts `lsd`. On recent macOS versions the regular system call asks
+for confirmation in a separate dialog for every file type. `--register public.jpeg public.png` registers only
+the listed types. `--unregister` removes only SimpleSmotrelka's own entries.
 
-**Подпись.** Если в связке `~/Library/Keychains/smotrelka-signing.keychain-db` есть самоподписанный сертификат
-«Smotrelka Local Signing», `build.sh` подписывает им: подпись не меняется между сборками, и macOS не спрашивает
-доступ к папкам заново после каждой пересборки. Без связки сборка подписывается ad-hoc.
+**Code signing.** If the keychain `~/Library/Keychains/smotrelka-signing.keychain-db` holds a self-signed certificate
+named "Smotrelka Local Signing", `build.sh` signs with it. The signature then stays the same between builds, so macOS
+doesn't ask for folder access again after every rebuild. Without that keychain the build is ad-hoc signed.
 
-**Отладка.**
-- `SimpleSmotrelka --selftest <папка|файл>` — загрузить все картинки, вывести размеры и время.
-- `SimpleSmotrelka --snapshot <файл|папка> out.png` — нарисовать окно в PNG, не показывая его.
-- `defaults write local.slava.smotrelka debugLog -bool true` — журнал в `~/Library/Logs/SimpleSmotrelka.log`.
-- `defaults write local.slava.smotrelka debugScript "right,up,esc"` — программа сама «нажимает» клавиши.
+**Debugging.**
+- `SimpleSmotrelka --selftest <folder|file>` loads every image and prints its size and load time.
+- `SimpleSmotrelka --snapshot <file|folder> out.png` renders the window to a PNG without showing it.
+- `defaults write local.slava.smotrelka debugLog -bool true` writes a log to `~/Library/Logs/SimpleSmotrelka.log`.
+- `defaults write local.slava.smotrelka debugScript "right,up,esc"` makes the app "press" those keys by itself.
 
-## Структура
+## Project layout
 
-| Файл | Что внутри |
+| File | Contents |
 |---|---|
-| [`Sources/main.swift`](Sources/main.swift) | запуск, меню, режимы, регистрация программой по умолчанию |
-| [`Sources/Viewer.swift`](Sources/Viewer.swift) | полноэкранный просмотр, масштаб, листание, предзагрузка |
-| [`Sources/Browser.swift`](Sources/Browser.swift) | окно с деревом папок и миниатюрами |
-| [`Sources/ImageLoader.swift`](Sources/ImageLoader.swift) | загрузка и превью через ImageIO, анимированные GIF, SVG |
-| [`Sources/Debug.swift`](Sources/Debug.swift) | журнал и автонажатия для отладки |
+| [`Sources/main.swift`](Sources/main.swift) | startup, menu, modes, default-app registration |
+| [`Sources/Viewer.swift`](Sources/Viewer.swift) | full-screen viewer, zoom, flipping, prefetching |
+| [`Sources/Browser.swift`](Sources/Browser.swift) | window with the folder tree and thumbnails |
+| [`Sources/ImageLoader.swift`](Sources/ImageLoader.swift) | loading and previews via ImageIO, animated GIF, SVG |
+| [`Sources/Debug.swift`](Sources/Debug.swift) | log and scripted key presses for debugging |
 
-## English
+The sample images in the screenshot were generated locally with an AI model.
 
-**SimpleSmotrelka** ("smotrelka" is Russian slang for "viewer") is a fast native image viewer for macOS.
-Double-click an image in Finder and it opens instantly in full screen; arrow keys flip through the folder,
-up/down zoom, Backspace moves to Trash, Esc quits and returns focus to where you came from. Launched without a file,
-it shows a folder tree with a thumbnail grid. Supports JPEG, PNG, animated GIF, HEIC, AVIF, JPEG XL, WebP, PSD,
-SVG, EXR, camera RAW and more via ImageIO. Swift + AppKit, no dependencies, built with `./build.sh`
-(Command Line Tools only). The UI is in Russian. Requires macOS 14+ on Apple Silicon. MIT License.
-
-Sample images in the screenshot were generated locally with an AI model.
-
-## Лицензия
+## License
 
 [MIT](LICENSE)
